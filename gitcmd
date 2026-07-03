@@ -1,0 +1,66 @@
+## Commands used for this repo
+
+Use these commands in order from your project folder:
+
+1. Open terminal and go to folder
+   ```powershell
+   cd "c:\Users\97152\OneDrive\Desktop\SDAC_JS_CLASSWORK"
+   ```
+
+2. Initialize Git repository (only once)
+   ```powershell
+   git init
+   ```
+
+3. Configure author identity if not already set
+   ```powershell
+   git config --global user.name "Your Name"
+   git config --global user.email "your.email@example.com"
+   ```
+
+4. Add all files
+   ```powershell
+   git add .
+   ```
+
+5. Commit the files
+   ```powershell
+   git commit -m "Add SDAC_JS_CLASSWORK files"
+   ```
+
+6. Add remote origin
+   ```powershell
+   git remote add origin https://github.com/ritam7206/JavaScript-SDAC.git
+   ```
+
+7. Fetch remote and merge if remote already has commits
+   ```powershell
+   git fetch origin
+   git pull origin main --allow-unrelated-histories
+   ```
+
+8. Commit the merge if needed
+   ```powershell
+   git commit -m "Merge remote origin/main into main"
+   ```
+
+9. Push to GitHub
+   ```powershell
+   git push -u origin main
+   ```
+
+---
+
+## Notes
+
+- If your remote branch is `master`, replace `main` with `master`.
+- If `git remote add origin ...` fails because `origin` already exists, use:
+  ```powershell
+  git remote set-url origin https://github.com/ritam7206/JavaScript-SDAC.git
+  ```
+- If you want to force overwrite remote history (use carefully):
+  ```powershell
+  git push -u origin main --force
+  ```
+
+Use this sequence for future projects, adjusting repository URL and branch name as needed.
