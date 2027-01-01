@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration Form</title>
+</head>
+<body>
+    <h1>Registration Form</h1>
+    <form id="registrationForm" novalidate>
+        <label for="name">Name:</label>
+        <input type="text" id="name"><br>
+
+        <label for="email">Email:</label>
+        <input type="email" id="email"><br>
+
+        <label for="password">Password:</label>
+        <input type="password" id="password"><br>
+
+        <button type="submit">Submit</button>
+    </form>
+    <p id="message" aria-live="polite"></p>
+
+    <script>
+        const registrationForm = document.getElementById("registrationForm");
+        const message = document.getElementById("message");
+
+        registrationForm.addEventListener("submit", (event) => {
+            event.preventDefault();
+
+            const name = document.getElementById("name").value.trim();
+            const email = document.getElementById("email").value.trim();
+            const password = document.getElementById("password").value;
+
+            if (!/^[A-Za-z]+$/.test(name)) {
+                message.textContent = "Name must contain only alphabetic characters.";
+                return;
+            }
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                message.textContent = "Please enter a valid email address.";
+                return;
+            }
+            if (!/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,}$/.test(password)) {
+                message.textContent = "Password must be at least 8 characters and include an uppercase letter, a lowercase letter, and a digit.";
+                return;
+            }
+
+            localStorage.setItem("name", name);
+            localStorage.setItem("email", email);
+            message.textContent = "Form submitted successfully.";
+            registrationForm.reset();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Form</title>
+</head>
+<body>
+    <h1>Contact Form</h1>
+    <form id="contactForm" novalidate>
+        <label for="name">Name:</label>
+        <input type="text" id="name"><br>
+
+        <label for="email">Email:</label>
+        <input type="email" id="email"><br>
+
+        <label for="query">Query:</label>
+        <textarea id="query"></textarea><br>
+
+        <button type="submit">Submit</button>
+    </form>
+    <p id="message" aria-live="polite"></p>
+
+    <script>
+        const contactForm = document.getElementById("contactForm");
+        const message = document.getElementById("message");
+
+        contactForm.addEventListener("submit", (event) => {
+            event.preventDefault();
+
+            const name = document.getElementById("name").value.trim();
+            const email = document.getElementById("email").value.trim();
+            const query = document.getElementById("query").value.trim();
+
+            if (!/^[A-Za-z]+$/.test(name)) {
+                message.textContent = "Name is required and must contain only alphabetic characters.";
+                return;
+            }
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                message.textContent = "Please enter a valid email address.";
+                return;
+            }
+            if (!query || query.length >= 1000) {
+                message.textContent = "Query is required and must be less than 1000 characters.";
+                return;
+            }
+
+            localStorage.setItem("name", name);
+            localStorage.setItem("email", email);
+            localStorage.setItem("query", query);
+            message.textContent = "Contact form submitted successfully.";
+            contactForm.reset();
+        });
+    </script>
+</body>
+</html>

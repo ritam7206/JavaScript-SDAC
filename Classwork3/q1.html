@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products</title>
+</head>
+<body>
+    <h1>Products</h1>
+    <ul id="products">
+        <li>Keyboard</li>
+        <li>Mouse</li>
+    </ul>
+
+    <script>
+        const productsContainer = document.getElementById("products");
+        const newProduct = document.createElement("li");
+        newProduct.textContent = "Laptop";
+        productsContainer.append(newProduct);
+       localStorage.setItem("productName", newProduct.textContent);
+    </script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>HW3 - Q5</title>
+</head>
+<body>
+  <p>Available products: <strong>Laptop, Phone, Headphones, Keyboard</strong></p>
+
+  <form id="orderForm" novalidate>
+    <div>
+      <label for="customerName">Customer Name:</label>
+      <input type="text" id="customerName" required />
+    </div>
+    <div>
+      <label for="orderProduct">Product:</label>
+      <input type="text" id="orderProduct" placeholder="e.g., Laptop" required />
+    </div>
+    <div>
+      <label for="address">Address:</label>
+      <textarea id="address" rows="3" cols="35" required></textarea>
+    </div>
+    <button type="submit">Place Order</button>
+  </form>
+  <p id="orderStatus"></p>
+
+  <script>
+    const orderForm = document.getElementById("orderForm");
+    const orderStatus = document.getElementById("orderStatus");
+
+    const availableProducts = ["laptop", "phone", "headphones", "keyboard"];
+
+    orderForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+
+      const customerName = document.getElementById("customerName").value.trim();
+      const product = document.getElementById("orderProduct").value.trim();
+      const address = document.getElementById("address").value.trim();
+
+      const nameRegex = /^[A-Za-z]+(?: [A-Za-z]+)*$/;
+
+      if (!customerName || !nameRegex.test(customerName)) {
+        orderStatus.textContent =
+          "Error: Customer Name is required and must contain only alphabetic characters.";
+        return;
+      }
+      if (!availableProducts.includes(product.toLowerCase())) {
+        orderStatus.textContent =
+          "Error: Product must match one of the available products (Laptop, Phone, Headphones, Keyboard).";
+        return;
+      }
+      if (!address) {
+        orderStatus.textContent = "Error: Address cannot be empty.";
+        return;
+      }
+
+      const orders = JSON.parse(localStorage.getItem("hw3_orders") || "[]");
+      orders.push({
+        customerName,
+        product,
+        address,
+        orderedAt: new Date().toISOString()
+      });
+      localStorage.setItem("hw3_orders", JSON.stringify(orders));
+
+      orderStatus.textContent = "Valid! Order saved to localStorage.";
+      orderForm.reset();
+    });
+  </script>
+</body>
+</html>

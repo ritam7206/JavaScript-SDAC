@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>HW3 - Q4</title>
+</head>
+<body>
+  <form id="productForm" novalidate>
+    <div>
+      <label for="prodName">Product Name:</label>
+      <input type="text" id="prodName" required />
+    </div>
+    <div>
+      <label for="prodPrice">Price:</label>
+      <input type="number" id="prodPrice" step="0.01" required />
+    </div>
+    <div>
+      <label for="prodQty">Quantity:</label>
+      <input type="number" id="prodQty" step="1" required />
+    </div>
+    <button type="submit">Save Product</button>
+  </form>
+  <p id="status"></p>
+
+  <script>
+    const form = document.getElementById("productForm");
+    const statusEl = document.getElementById("status");
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+
+      const productName = document.getElementById("prodName").value.trim();
+      const priceValue = Number(document.getElementById("prodPrice").value);
+      const qtyValue = Number(document.getElementById("prodQty").value);
+
+      if (!productName) {
+        statusEl.textContent = "Error: Product Name should not be empty.";
+        return;
+      }
+      if (Number.isNaN(priceValue) || priceValue <= 0) {
+        statusEl.textContent = "Error: Price should be a positive number.";
+        return;
+      }
+      if (Number.isNaN(qtyValue) || qtyValue <= 0) {
+        statusEl.textContent = "Error: Quantity should be a numeric value greater than 0.";
+        return;
+      }
+
+      const product = { name: productName, price: priceValue, quantity: qtyValue };
+      const existing = JSON.parse(localStorage.getItem("hw3_product_details") || "[]");
+      existing.push(product);
+      localStorage.setItem("hw3_product_details", JSON.stringify(existing));
+
+      statusEl.textContent = "Valid! Product details saved to localStorage.";
+      form.reset();
+    });
+  </script>
+</body>
+</html>

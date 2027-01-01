@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>HW3 - Q1</title>
+</head>
+<body>
+  <input type="text" id="productInput" placeholder="Enter product name" />
+  <button id="addProductBtn">Add Product</button>
+  <ul id="productList"></ul>
+
+  <script>
+    const productInput = document.getElementById("productInput");
+    const addProductBtn = document.getElementById("addProductBtn");
+    const productList = document.getElementById("productList");
+
+    // Load saved products on page load
+    const savedProducts = JSON.parse(localStorage.getItem("products") || "[]");
+    savedProducts.forEach((name) => appendProduct(name));
+
+    function appendProduct(name) {
+      const li = document.createElement("li");
+      li.textContent = name;
+      productList.appendChild(li);
+    }
+
+    addProductBtn.addEventListener("click", () => {
+      const name = productInput.value.trim();
+      if (!name) return;
+
+      appendProduct(name);
+
+      savedProducts.push(name);
+      localStorage.setItem("products", JSON.stringify(savedProducts));
+      localStorage.setItem("last_product", name);
+
+      productInput.value = "";
+    });
+  </script>
+</body>
+</html>

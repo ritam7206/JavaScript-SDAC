@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Click Counter</title>
+</head>
+<body>
+    <p>Click count: <span id="clickCount">0</span></p>
+    <button type="button" id="myButton">Click</button>
+    <button type="button" id="clearButton">Clear</button>
+
+    <script>
+        const clickCountDisplay = document.getElementById("clickCount");
+        let clickCount = Number(localStorage.getItem("clickCount")) || 0;
+        clickCountDisplay.textContent = clickCount;
+
+        document.getElementById("myButton").addEventListener("click", () => {
+            clickCount += 1;
+            localStorage.setItem("clickCount", String(clickCount));
+            clickCountDisplay.textContent = clickCount;
+            alert("Button clicked!");
+        });
+
+        document.getElementById("clearButton").addEventListener("click", () => {
+            localStorage.removeItem("clickCount");
+            clickCount = 0;
+            clickCountDisplay.textContent = clickCount;
+        });
+    </script>
+</body>
+</html>

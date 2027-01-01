@@ -4,7 +4,7 @@ Use these commands in order from your project folder:
 
 1. Open terminal and go to folder
    ```powershell
-   cd "c:\Users\97152\OneDrive\Desktop\SDAC_JS_CLASSWORK"
+   cd "c:\Users\97152\OneDrive\Desktop\SDAC_JS_TS_PRACTICAL"
    ```
 
 2. Initialize Git repository (only once)
